@@ -1,0 +1,5 @@
+---
+- name: kubeadm 노드 사전 준비
+  hosts: k8s
+  roles:
+    - k8s_node_prep

@@ -12,6 +12,7 @@
 - [ ] inventory, module, variable, fact, loop, conditional, play
 - [ ] 작업 실패 처리, playbook, 설정 파일, role
 - [ ] 제공된 문서 활용 (ansible-doc, ansible-navigator doc)
+  - 개념: [concepts/automation](../../concepts/automation/README.md)
 
 ## 3. Ansible 구성
 - [ ] ansible.cfg 작성
@@ -44,6 +45,7 @@
 - [ ] 조건으로 플레이 실행 제어
 - [ ] 오류 처리 (block/rescue, ignore_errors, failed_when)
 - [ ] 원하는 최종 상태를 만드는 플레이북
+  - 예제: [ansible/roles](../../ansible/README.md)
 
 ## 12. Role과 Content Collection
 - [ ] role 생성·사용

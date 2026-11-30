@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+Listen {{ selinux_httpd_port }}
+<VirtualHost *:{{ selinux_httpd_port }}>
+    DocumentRoot {{ selinux_httpd_docroot }}
+    <Directory {{ selinux_httpd_docroot }}>
+        Require all granted
+    </Directory>
+</VirtualHost>

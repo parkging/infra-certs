@@ -1,0 +1,4 @@
+---
+selinux_httpd_docroot: /srv/web
+selinux_httpd_port: 8088
+selinux_httpd_index: "hello from /srv/web"

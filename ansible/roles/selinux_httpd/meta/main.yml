@@ -1,0 +1,10 @@
+---
+galaxy_info:
+  author: infra-certs
+  description: labs/selinux/httpd-custom-docroot 정답 상태
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: EL
+      versions: ["10"]
+dependencies: []

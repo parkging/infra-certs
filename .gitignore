@@ -9,3 +9,4 @@ ansible/inventories/*.local*
 *.qcow2
 *.iso
 .DS_Store
+ansible/collections/

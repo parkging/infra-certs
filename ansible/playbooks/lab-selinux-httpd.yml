@@ -1,0 +1,8 @@
+---
+- name: labs/selinux/httpd-custom-docroot 정답 상태
+  hosts: rhel
+  pre_tasks:
+    - name: 서비스 팩트 수집 (firewalld 상태 확인용)
+      ansible.builtin.service_facts:
+  roles:
+    - selinux_httpd

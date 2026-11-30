@@ -131,3 +131,4 @@ systemd 서비스는 `NUMAPolicy=`, `NUMAMask=`, `CPUAffinity=` 로 고정.
 ## 관련 실습
 
 - [kernel-tuning/tuned-custom-profile](../../labs/kernel-tuning/tuned-custom-profile/README.md)
+- [kernel-tuning/sysctl-memory-net](../../labs/kernel-tuning/sysctl-memory-net/README.md)

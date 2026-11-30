@@ -100,3 +100,5 @@ cryptsetup luksHeaderBackup /dev/vdc1 --header-backup-file /root/vdc1.hdr
 
 - [storage/lvm-extend](../../labs/storage/lvm-extend/README.md)
 - [boot/fstab-typo](../../labs/boot/fstab-typo/README.md)
+- [storage/autofs-nfs](../../labs/storage/autofs-nfs/README.md)
+- [storage/lvm-restore](../../labs/storage/lvm-restore/README.md)

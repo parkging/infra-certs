@@ -1,0 +1,11 @@
+---
+common_ntp_servers:
+  - 0.rhel.pool.ntp.org
+  - 1.rhel.pool.ntp.org
+common_packages:
+  - vim-enhanced
+  - bash-completion
+  - tar
+  - policycoreutils-python-utils
+  - setroubleshoot-server
+  - sysstat

@@ -1,0 +1,10 @@
+---
+galaxy_info:
+  author: infra-certs
+  description: kubeadm 노드 사전 준비
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: EL
+      versions: ["10"]
+dependencies: []

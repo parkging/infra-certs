@@ -120,3 +120,5 @@ journalctl --list-boots
 
 - [systemd/broken-unit](../../labs/systemd/broken-unit/README.md)
 - [k8s/kubelet-down](../../labs/k8s/kubelet-down/README.md)
+- [systemd/timer-cron](../../labs/systemd/timer-cron/README.md)
+- [k8s/apiserver-broken](../../labs/k8s/apiserver-broken/README.md)

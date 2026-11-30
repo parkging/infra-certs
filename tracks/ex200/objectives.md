@@ -22,12 +22,15 @@
 - [ ] RPM 패키지 설치·제거
 - [ ] Flatpak 리포지토리 구성
 - [ ] Flatpak 패키지 설치·제거
+  - 개념: [concepts/packages](../../concepts/packages/README.md)
 
 ## 간단한 셸 스크립트 (Create simple shell scripts)
 - [ ] 조건 실행 (if, test, [], 등)
 - [ ] 파일 목록 처리 등 반복문
 - [ ] 위치 인자 처리 ($1, $2 ...)
 - [ ] 셸 명령 출력을 스크립트 안에서 처리
+  - 개념: [concepts/shell-scripting](../../concepts/shell-scripting/README.md)
+  - 실습: [labs/scripting/sizeof](../../labs/scripting/sizeof/README.md)
 
 ## 실행 중인 시스템 운영 (Operate running systems) → [boot](../../concepts/boot/README.md), [systemd](../../concepts/systemd/README.md)
 - [ ] 정상 부팅, 재부팅, 종료
@@ -56,11 +59,13 @@
 - [ ] VFAT, ext4, XFS 생성·마운트·해제·사용
 - [ ] NFS 마운트·해제
 - [ ] autofs 구성
+  - 실습: [labs/storage/autofs-nfs](../../labs/storage/autofs-nfs/README.md)
 - [ ] 기존 LV 확장
 - [ ] 파일 권한 문제 진단·수정
 
 ## 시스템 배포·구성·유지보수 (Deploy, configure, and maintain systems)
 - [ ] at, cron, systemd timer로 작업 예약
+  - 실습: [labs/systemd/timer-cron](../../labs/systemd/timer-cron/README.md)
 - [ ] 서비스 시작·중지, 부팅 시 자동 시작 설정
   - 실습: [labs/systemd/broken-unit](../../labs/systemd/broken-unit/README.md)
 - [ ] 특정 타깃으로 자동 부팅 설정
@@ -80,6 +85,8 @@
 - [ ] 비밀번호 변경, 비밀번호 만료 정책 조정
 - [ ] 로컬 그룹과 멤버십 관리
 - [ ] 특권 접근(sudo) 구성
+  - 개념: [concepts/users-permissions](../../concepts/users-permissions/README.md)
+  - 실습: [labs/users/collab-dir](../../labs/users/collab-dir/README.md)
 
 ## 보안 (Manage security) → [selinux](../../concepts/selinux/README.md)
 - [ ] firewalld 방화벽 구성

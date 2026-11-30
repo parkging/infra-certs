@@ -140,3 +140,7 @@ k get crd; k explain <kind>.spec
 - [k8s/etcd-backup-restore](../../labs/k8s/etcd-backup-restore/README.md)
 - [k8s/kubelet-down](../../labs/k8s/kubelet-down/README.md)
 - [k8s/networkpolicy-default-deny](../../labs/k8s/networkpolicy-default-deny/README.md)
+- [k8s/rbac-serviceaccount](../../labs/k8s/rbac-serviceaccount/README.md)
+- [k8s/apiserver-broken](../../labs/k8s/apiserver-broken/README.md)
+- [k8s/pv-pvc-static](../../labs/k8s/pv-pvc-static/README.md)
+- [k8s/scheduling-taint-affinity](../../labs/k8s/scheduling-taint-affinity/README.md)

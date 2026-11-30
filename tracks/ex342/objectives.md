@@ -26,12 +26,14 @@
 ## 파일시스템 문제 → [storage](../../concepts/storage/README.md)
 - [ ] 손상된 파일시스템 복구 (xfs_repair, fsck)
 - [ ] 깨진 LVM 구성 복구 (메타데이터 백업·복원)
+  - 실습: [labs/storage/lvm-restore](../../labs/storage/lvm-restore/README.md)
 - [ ] 암호화된 파일시스템(LUKS)의 데이터 복구
 
 ## 패키지 관리 문제
 - [ ] 의존성 문제 해결
 - [ ] 손상된 RPM 데이터베이스 복구
 - [ ] 변경된 파일 식별·보고 (rpm -V)
+  - 개념: [concepts/packages](../../concepts/packages/README.md)
 
 ## 네트워크 연결 문제 → [networking](../../concepts/networking/README.md)
 - [ ] 연결성 확인
@@ -49,6 +51,8 @@
 ## 인증 문제
 - [ ] PAM 문제 해결
 - [ ] 로컬 사용자 계정 정책 문제
+  - 개념: [concepts/users-permissions](../../concepts/users-permissions/README.md)
+  - 실습: [labs/security/account-locked](../../labs/security/account-locked/README.md)
 
 ## 외부 분석을 위한 정보 수집
 - [ ] 커널 크래시 덤프 수집 (kdump)

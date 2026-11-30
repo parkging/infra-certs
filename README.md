@@ -23,7 +23,8 @@ concepts/<주제>/    주제별: 동작 원리 정리. 시험이 달라도 같�
 labs/<주제>/<실습>/ 실습: setup → break → (직접 해결) → verify
 ansible/            EX294 이후 lab 환경을 Ansible로 재구성
 journal/            날짜별 학습 로그
-scripts/            보조 스크립트 (new-lab.sh 등)
+scripts/            보조 스크립트 (new-lab.sh, check-links.py)
+docs/backlog.md     아직 채우지 못한 것 목록
 ```
 
 ### 연결 규칙
@@ -31,6 +32,7 @@ scripts/            보조 스크립트 (new-lab.sh 등)
 - `tracks/*/objectives.md`의 각 항목은 관련 `concepts/`, `labs/` 문서로 링크한다.
 - `concepts/` 문서 끝에는 **"K8s 노드에서는"** 섹션을 두어 CKA와의 접점을 적는다.
 - 새 실습은 `scripts/new-lab.sh <주제> <이름>`으로 만든다.
+- PR마다 CI가 shellcheck, 상대 링크, Ansible 문법을 검사한다 (`.github/workflows/lint.yml`).
 
 ## 주의
 

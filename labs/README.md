@@ -35,5 +35,16 @@ sudo ./verify.sh    # 4. 채점. 전부 PASS면 exit 0
 | k8s | [etcd-backup-restore](k8s/etcd-backup-restore/README.md) | 구성 + 복구 | control-plane 노드 | CKA |
 | k8s | [kubelet-down](k8s/kubelet-down/README.md) | 트러블슈팅 | worker 노드 | CKA |
 | k8s | [networkpolicy-default-deny](k8s/networkpolicy-default-deny/README.md) | 구성 | kubectl | CKA |
+| users | [collab-dir](users/collab-dir/README.md) | 구성 | RHEL VM | EX200 |
+| scripting | [sizeof](scripting/sizeof/README.md) | 구성 | RHEL VM | EX200 |
+| storage | [autofs-nfs](storage/autofs-nfs/README.md) | 구성 | RHEL VM | EX200 |
+| systemd | [timer-cron](systemd/timer-cron/README.md) | 구성 | RHEL VM | EX200 |
+| storage | [lvm-restore](storage/lvm-restore/README.md) | 트러블슈팅 | RHEL VM + 디스크 | EX342 |
+| security | [account-locked](security/account-locked/README.md) | 트러블슈팅 | RHEL VM | EX342, EX200 |
+| kernel-tuning | [sysctl-memory-net](kernel-tuning/sysctl-memory-net/README.md) | 구성 | RHEL VM | EX442 |
+| k8s | [rbac-serviceaccount](k8s/rbac-serviceaccount/README.md) | 구성 | kubectl | CKA |
+| k8s | [apiserver-broken](k8s/apiserver-broken/README.md) | 트러블슈팅 | control-plane 노드 | CKA |
+| k8s | [pv-pvc-static](k8s/pv-pvc-static/README.md) | 구성 | kubectl | CKA |
+| k8s | [scheduling-taint-affinity](k8s/scheduling-taint-affinity/README.md) | 구성 | kubectl, 워커 2+ | CKA |
 
 "디스크"가 붙은 실습은 비어 있는 추가 디스크가 필요하다. `LAB_DISK=/dev/vdX` 로 지정 (기본 `/dev/vdb`). **그 디스크의 데이터는 지워진다.**

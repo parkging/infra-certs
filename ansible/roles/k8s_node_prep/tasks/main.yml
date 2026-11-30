@@ -1,0 +1,79 @@
+---
+- name: swap 끄기 (런타임)
+  ansible.builtin.command: swapoff -a
+  when: ansible_facts['swaptotal_mb'] | int > 0
+  changed_when: true
+
+- name: swap 끄기 (fstab)
+  ansible.builtin.replace:
+    path: /etc/fstab
+    regexp: '^([^#].*\sswap\s.*)$'
+    replace: '# \1'
+
+- name: zram swap 비활성 (있다면)
+  ansible.builtin.dnf:
+    name: zram-generator-defaults
+    state: absent
+
+- name: 커널 모듈 영구 로드 설정
+  ansible.builtin.copy:
+    dest: /etc/modules-load.d/k8s.conf
+    content: "{{ k8s_kernel_modules | join('\n') }}\n"
+    mode: "0644"
+
+- name: 커널 모듈 지금 로드
+  community.general.modprobe:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ k8s_kernel_modules }}"
+
+- name: sysctl
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/k8s.conf
+    reload: true
+  loop: "{{ k8s_sysctl | dict2items }}"
+
+- name: Kubernetes 리포지토리
+  ansible.builtin.yum_repository:
+    name: kubernetes
+    description: Kubernetes {{ k8s_minor_version }}
+    baseurl: https://pkgs.k8s.io/core:/stable:/{{ k8s_minor_version }}/rpm/
+    gpgcheck: true
+    gpgkey: https://pkgs.k8s.io/core:/stable:/{{ k8s_minor_version }}/rpm/repodata/repomd.xml.key
+    exclude: [kubelet, kubeadm, kubectl, cri-tools, kubernetes-cni]
+
+- name: Docker CE 리포지토리 (containerd.io 제공. RHEL 리포에는 containerd 가 없다)
+  ansible.builtin.yum_repository:
+    name: docker-ce-stable
+    description: Docker CE Stable
+    baseurl: https://download.docker.com/linux/rhel/$releasever/$basearch/stable
+    gpgcheck: true
+    gpgkey: https://download.docker.com/linux/rhel/gpg
+
+- name: containerd·kubeadm·kubelet·kubectl 설치
+  ansible.builtin.dnf:
+    name: [containerd.io, kubelet, kubeadm, kubectl, cri-tools]
+    state: present
+    disable_excludes: kubernetes
+
+- name: containerd 기본 설정 생성
+  ansible.builtin.shell: containerd config default > /etc/containerd/config.toml
+  args:
+    creates: /etc/containerd/config.toml
+
+# containerd 2.x 는 config 형식이 다르다(version 3). 실제 생성된 파일에서 SystemdCgroup 위치를 확인할 것.
+- name: containerd systemd cgroup driver
+  ansible.builtin.replace:
+    path: /etc/containerd/config.toml
+    regexp: 'SystemdCgroup = false'
+    replace: 'SystemdCgroup = true'
+  notify: Restart containerd
+
+- name: containerd·kubelet 자동 시작
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop: [containerd, kubelet]
