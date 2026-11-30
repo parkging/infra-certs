@@ -1,0 +1,11 @@
+# 로컬 실습 환경 정보 (호스트, IP, 자격 증명)는 커밋하지 않는다
+labs/_infra/*.local*
+labs/_infra/.env
+ansible/inventories/*.local*
+*.retry
+.vagrant/
+*.tfstate*
+.terraform/
+*.qcow2
+*.iso
+.DS_Store
