@@ -1,0 +1,7 @@
+---
+k8s_minor_version: "v1.34"
+k8s_kernel_modules: [overlay, br_netfilter]
+k8s_sysctl:
+  net.ipv4.ip_forward: 1
+  net.bridge.bridge-nf-call-iptables: 1
+  net.bridge.bridge-nf-call-ip6tables: 1

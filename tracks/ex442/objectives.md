@@ -33,6 +33,7 @@
 - [ ] swap 동작 (swappiness 등)
 - [ ] NUMA 배치 (numactl, numad)
 - [ ] SYSV 공유 메모리 한도
+  - 실습: [labs/kernel-tuning/sysctl-memory-net](../../labs/kernel-tuning/sysctl-memory-net/README.md)
 
 ## 디스크·파일 서브시스템 → [storage](../../concepts/storage/README.md)
 - [ ] I/O 스케줄러 선택
@@ -43,6 +44,7 @@
 - [ ] 대역폭·RTT로 버퍼 크기 산정 (BDP)
 - [ ] 시스템 네트워크 버퍼 튜닝
 - [ ] UDP 버퍼 튜닝
+  - 실습: [labs/kernel-tuning/sysctl-memory-net](../../labs/kernel-tuning/sysctl-memory-net/README.md)
 
 ## K8s 노드에서는
 - kubelet CPU Manager(static), Topology Manager, hugepages 리소스, QoS 클래스와 cgroup 매핑

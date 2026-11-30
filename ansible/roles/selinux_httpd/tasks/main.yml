@@ -1,0 +1,64 @@
+---
+- name: 패키지
+  ansible.builtin.dnf:
+    name: [httpd, policycoreutils-python-utils]
+    state: present
+
+- name: SELinux enforcing
+  ansible.posix.selinux:
+    policy: targeted
+    state: enforcing
+
+- name: 문서 루트
+  ansible.builtin.file:
+    path: "{{ selinux_httpd_docroot }}"
+    state: directory
+    mode: "0755"
+
+- name: SELinux 파일 컨텍스트 규칙
+  community.general.sefcontext:
+    target: "{{ selinux_httpd_docroot }}(/.*)?"
+    setype: httpd_sys_content_t
+    state: present
+  register: fcontext
+
+- name: 규칙 적용 (restorecon)
+  ansible.builtin.command: restorecon -R {{ selinux_httpd_docroot }}
+  when: fcontext is changed
+  changed_when: true
+
+- name: index.html
+  ansible.builtin.copy:
+    content: "{{ selinux_httpd_index }}\n"
+    dest: "{{ selinux_httpd_docroot }}/index.html"
+    mode: "0644"
+    setype: httpd_sys_content_t
+
+- name: SELinux 포트 라벨
+  community.general.seport:
+    ports: "{{ selinux_httpd_port }}"
+    proto: tcp
+    setype: http_port_t
+    state: present
+
+- name: VirtualHost 설정
+  ansible.builtin.template:
+    src: lab-docroot.conf.j2
+    dest: /etc/httpd/conf.d/lab-docroot.conf
+    mode: "0644"
+  notify: Restart httpd
+
+- name: 방화벽
+  ansible.posix.firewalld:
+    port: "{{ selinux_httpd_port }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+  when: ansible_facts.services['firewalld.service'] is defined
+    and ansible_facts.services['firewalld.service'].state == 'running'
+
+- name: httpd 실행·자동 시작
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: true

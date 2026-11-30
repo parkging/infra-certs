@@ -92,3 +92,5 @@ NIC → 드라이버(링 버퍼, IRQ/NAPI) → netfilter PREROUTING
 ## 관련 실습
 
 - [networking/nmcli-static](../../labs/networking/nmcli-static/README.md)
+- [kernel-tuning/sysctl-memory-net](../../labs/kernel-tuning/sysctl-memory-net/README.md) (TCP 버퍼)
+- [k8s/networkpolicy-default-deny](../../labs/k8s/networkpolicy-default-deny/README.md)

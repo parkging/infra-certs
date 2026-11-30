@@ -36,5 +36,9 @@ CKA ──► EX200 ──► EX294 ──► EX342 ──► EX442
 | kernel-tuning | | ○ | | ○ | ● |
 | observability | ○ | ○ | | ● | ● |
 | kubernetes | ● | | | | |
+| users-permissions | ○ | ● | ○ | ● | |
+| packages | ○ | ● | ○ | ● | |
+| shell-scripting | ○ | ● | ○ | ○ | |
+| automation | | | ● | ○ | |
 
 ● 핵심 ○ 관련

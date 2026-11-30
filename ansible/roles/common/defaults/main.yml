@@ -1,0 +1,4 @@
+---
+common_ntp_servers: []
+common_packages: []
+common_persistent_journal: true

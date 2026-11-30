@@ -1,0 +1,3 @@
+# labs/*/*.sh 는 $(dirname "$0") 기준으로 _lib/common.sh 를 source 한다
+external-sources=true
+disable=SC1091

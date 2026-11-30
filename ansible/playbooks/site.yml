@@ -1,0 +1,9 @@
+---
+- name: 공통 구성
+  ansible.builtin.import_playbook: common.yml
+
+- name: SELinux httpd 실습 정답 상태
+  ansible.builtin.import_playbook: lab-selinux-httpd.yml
+
+- name: K8s 노드 준비
+  ansible.builtin.import_playbook: k8s-nodes.yml

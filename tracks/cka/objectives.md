@@ -9,6 +9,7 @@
 ## Cluster Architecture, Installation & Configuration — 25%
 
 - [ ] RBAC 관리 → [concepts/kubernetes](../../concepts/kubernetes/README.md)
+  - 실습: [labs/k8s/rbac-serviceaccount](../../labs/k8s/rbac-serviceaccount/README.md)
 - [ ] 클러스터 설치를 위한 하부 인프라 준비 (커널 모듈, sysctl, 컨테이너 런타임, swap)
 - [ ] kubeadm으로 클러스터 생성·관리
 - [ ] 클러스터 수명주기 관리 (업그레이드, 노드 추가/제거, etcd 백업/복구)
@@ -25,6 +26,7 @@
 - [ ] 워크로드 오토스케일링 (HPA)
 - [ ] 자가 치유 배포를 위한 기본 요소 (probe, replica, PDB 등)
 - [ ] Pod admission과 스케줄링 (requests/limits, node affinity, taint/toleration, priority)
+  - 실습: [labs/k8s/scheduling-taint-affinity](../../labs/k8s/scheduling-taint-affinity/README.md)
 
 ## Services & Networking — 20%
 
@@ -41,12 +43,14 @@
 - [ ] StorageClass와 동적 볼륨 프로비저닝 → [concepts/storage](../../concepts/storage/README.md)
 - [ ] 볼륨 타입, access mode, reclaim policy
 - [ ] PV, PVC 관리
+  - 실습: [labs/k8s/pv-pvc-static](../../labs/k8s/pv-pvc-static/README.md)
 
 ## Troubleshooting — 30%
 
 - [ ] 클러스터와 노드 트러블슈팅 → [concepts/systemd](../../concepts/systemd/README.md)
   - 실습: [labs/k8s/kubelet-down](../../labs/k8s/kubelet-down/README.md)
 - [ ] 클러스터 구성요소 트러블슈팅 (static pod, kubelet, etcd, 인증서)
+  - 실습: [labs/k8s/apiserver-broken](../../labs/k8s/apiserver-broken/README.md)
 - [ ] 클러스터·애플리케이션 리소스 사용량 모니터링 (metrics-server, `kubectl top`)
 - [ ] 컨테이너 출력 스트림 관리·분석 (`kubectl logs`, `crictl`, journald)
 - [ ] 서비스와 네트워킹 트러블슈팅

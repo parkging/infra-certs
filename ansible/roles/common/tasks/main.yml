@@ -1,0 +1,37 @@
+---
+- name: 기본 패키지 설치
+  ansible.builtin.dnf:
+    name: "{{ common_packages }}"
+    state: present
+  when: common_packages | length > 0
+
+- name: chrony 설치
+  ansible.builtin.dnf:
+    name: chrony
+    state: present
+
+- name: chrony 서버 설정
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: /etc/chrony.conf
+    owner: root
+    group: root
+    mode: "0644"
+  when: common_ntp_servers | length > 0
+  notify: Restart chronyd
+
+- name: chronyd 실행·자동 시작
+  ansible.builtin.service:
+    name: chronyd
+    state: started
+    enabled: true
+
+- name: 저널 영구 저장 디렉터리
+  ansible.builtin.file:
+    path: /var/log/journal
+    state: directory
+    owner: root
+    group: systemd-journal
+    mode: "2755"
+  when: common_persistent_journal
+  notify: Restart journald
